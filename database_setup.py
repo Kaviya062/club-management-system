@@ -1,8 +1,10 @@
-
 import sqlite3
+import os
 from werkzeug.security import generate_password_hash
 
 # Connect to the database
+os.makedirs("database", exist_ok=True)
+
 connection = sqlite3.connect("database/clubora.db")
 
 # Create a cursor
