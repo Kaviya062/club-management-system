@@ -1,0 +1,815 @@
+
+/* Club Management System - LAVENDER THEME */
+/* Only for non-student pages */
+
+.other-page {
+    font-family: 'Segoe UI', sans-serif;
+    background: #faf7ff;
+    color: #625276;
+    min-height: 100vh;
+}
+
+/* NAVBAR */
+
+.other-navbar {
+    background: #eee5fa;
+    padding: 16px 0;
+    box-shadow: 0 3px 15px rgba(160, 130, 190, 0.12);
+}
+
+.other-navbar .navbar-brand {
+    color: #9271b5;
+    font-size: 25px;
+    font-weight: 750;
+}
+
+.other-navbar .nav-link {
+    color: #806995;
+    font-weight: 600;
+}
+
+/* BUTTONS */
+
+.purple-btn {
+    background: #c9a9e8;
+    color: #59436f;
+    border: none;
+    border-radius: 12px;
+    padding: 11px 25px;
+    font-weight: 650;
+    transition: 0.3s;
+}
+
+.purple-btn:hover {
+    background: #b994dc;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* CARDS */
+
+.lavender-card {
+    background: white;
+    border: 1px solid #eee3f8;
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: 0 8px 25px rgba(170, 140, 200, 0.10);
+    transition: 0.3s;
+}
+
+.lavender-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(170, 140, 200, 0.18);
+}
+
+/* FORM FIELDS */
+
+.other-page .form-control,
+.other-page .form-select {
+    border: 1px solid #e2d3f1;
+    border-radius: 10px;
+    padding: 12px;
+}
+
+.other-page .form-control:focus,
+.other-page .form-select:focus {
+    border-color: #c5a3e6;
+    box-shadow: 0 0 0 0.2rem rgba(197, 163, 230, 0.2);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    .lavender-card {
+        padding: 20px;
+    }
+}
+
+/* WELCOME PAGE */
+
+.welcome-page {
+    background: #faf7ff;
+}
+
+.welcome-page .navbar-brand span {
+    color: #c29de5;
+}
+
+.welcome-hero {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    padding: 75px 0;
+    background:
+        radial-gradient(circle at 10% 15%, #f0e4fc 0, transparent 35%),
+        radial-gradient(circle at 90% 85%, #f9e8f7 0, transparent 35%),
+        #faf7ff;
+}
+
+.welcome-content {
+    max-width: 1000px;
+    margin: auto;
+}
+
+.welcome-tag {
+    display: inline-block;
+    background: #eee2fa;
+    color: #9873bd;
+    padding: 10px 22px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.welcome-content h1 {
+    font-size: clamp(35px, 5vw, 58px);
+    font-weight: 800;
+    color: #76618e;
+    margin-top: 25px;
+}
+
+.welcome-content h1 span {
+    color: #b18bd6;
+}
+
+.welcome-description {
+    max-width: 600px;
+    margin: 18px auto 40px;
+    color: #887a99;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.choose-heading {
+    color: #806a98;
+    font-weight: 700;
+    font-size: 22px;
+}
+
+.welcome-card {
+    height: 100%;
+    padding: 40px 30px;
+    border-radius: 25px;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid #eee2f8;
+    box-shadow: 0 10px 30px rgba(174, 143, 202, 0.12);
+    transition: 0.35s ease;
+}
+
+.welcome-card:hover {
+    transform: translateY(-9px);
+    box-shadow: 0 18px 35px rgba(174, 143, 202, 0.2);
+}
+
+.student-choice {
+    border-top: 5px solid #d3b7ef;
+}
+
+.head-choice {
+    border-top: 5px solid #e8c7e9;
+}
+
+.choice-icon {
+    width: 85px;
+    height: 85px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f2e9fc;
+    border-radius: 25px;
+    font-size: 40px;
+    margin: 0 auto 22px;
+}
+
+.welcome-card h2 {
+    color: #8b6baa;
+    font-weight: 750;
+    margin-bottom: 15px;
+}
+
+.welcome-card p {
+    color: #8b8196;
+    line-height: 1.8;
+    min-height: 85px;
+}
+
+.welcome-btn {
+    display: block;
+    text-decoration: none;
+    background: linear-gradient(110deg, #d6b9ef, #c7a7e5);
+    color: #59436f;
+    padding: 13px 18px;
+    border-radius: 13px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.welcome-btn:hover {
+    background: linear-gradient(110deg, #c7a7e5, #b995db);
+    color: white;
+    transform: translateY(-2px);
+}
+
+.welcome-footer {
+    text-align: center;
+    padding: 20px;
+    background: #f0e7fa;
+    color: #9079a8;
+}
+
+.welcome-footer p {
+    margin: 0;
+}
+
+@media (max-width: 768px) {
+    .welcome-hero {
+        padding: 55px 15px;
+    }
+
+    .welcome-card {
+        padding: 30px 22px;
+    }
+}
+
+/* DARKER TEXT FOR BETTER READABILITY */
+
+.other-page {
+    color: #514064;
+}
+
+.other-page h1,
+.other-page h2,
+.other-page h3,
+.other-page h4 {
+    color: #39234d;
+}
+
+.other-page p {
+    color: #4c3660;
+}
+
+.other-page .navbar-brand {
+    color: #59416f;
+}
+
+.other-page .nav-link {
+    color: #665078;
+}
+
+.welcome-content h1 {
+    color: #49345f;
+}
+
+.welcome-content h1 span {
+    color: #8d65b5;
+}
+
+.welcome-description {
+    color: #6d5a7e;
+}
+
+.choose-heading {
+    color: #59416f;
+}
+
+.welcome-card h2 {
+    color: #684b88;
+}
+
+.welcome-card p {
+    color: #746381;
+}
+
+.welcome-btn {
+    color: #49345f;
+    font-weight: 750;
+}
+
+.welcome-btn:hover {
+    color: #ffffff;
+}
+
+.welcome-footer {
+    color: #59416f;
+}
+/* CLUB HEAD LOGIN PAGE */
+
+.login-page {
+    background: #faf7ff;
+}
+
+.login-section {
+    min-height: 85vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 20px;
+    background:
+        radial-gradient(circle at 15% 20%, #f0e4fc, transparent 40%),
+        radial-gradient(circle at 85% 80%, #f9e8f7, transparent 40%),
+        #faf7ff;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 450px;
+    padding: 40px;
+    background: white;
+    border: 1px solid #eee3f8;
+    border-radius: 24px;
+    box-shadow: 0 12px 35px rgba(160, 130, 190, 0.15);
+}
+
+.login-icon {
+    width: 75px;
+    height: 75px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 20px;
+    background: #f2e9fc;
+    border-radius: 22px;
+    font-size: 35px;
+}
+
+.login-title {
+    color: #49345f;
+    font-weight: 800;
+}
+
+.login-subtitle {
+    color: #6d5a7e;
+}
+
+.login-card .form-label {
+    color: #59416f;
+    font-weight: 650;
+}
+
+.login-card .form-control {
+    background: #fdfbff;
+    color: #514064;
+}
+
+.login-btn {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 12px;
+    background: #c9a9e8;
+    color: #49345f;
+    font-weight: 750;
+    transition: 0.3s;
+}
+
+.login-btn:hover {
+    background: #b994dc;
+    color: white;
+    transform: translateY(-2px);
+}
+
+.back-link {
+    color: #795b98;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    color: #49345f;
+    text-decoration: underline;
+}
+
+@media (max-width: 500px) {
+    .login-card {
+        padding: 28px 22px;
+    }
+}
+/* CLUB HEAD DASHBOARD */
+
+.dashboard-page {
+    background: #faf7ff;
+}
+
+/* NAVIGATION BUTTONS */
+
+.dashboard-nav-btn,
+.logout-btn {
+    display: inline-block;
+    padding: 10px 18px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 650;
+    transition: 0.3s;
+}
+
+.dashboard-nav-btn {
+    background: #e6d8f5;
+    color: #59416f;
+}
+
+.dashboard-nav-btn:hover {
+    background: #d5bdea;
+    color: #49345f;
+}
+
+.logout-btn {
+    background: #f5dce8;
+    color: #79465e;
+}
+
+.logout-btn:hover {
+    background: #edc5d8;
+    color: #66364d;
+}
+
+/* DASHBOARD HEADING */
+
+.dashboard-heading h2 {
+    color: #49345f;
+    font-weight: 800;
+    margin-top: 15px;
+}
+
+.dashboard-heading p {
+    color: #6d5a7e;
+    font-size: 16px;
+}
+
+.dashboard-tag {
+    display: inline-block;
+    background: #eee2fa;
+    color: #795b98;
+    padding: 9px 18px;
+    border-radius: 25px;
+    font-size: 12px;
+    font-weight: 750;
+    letter-spacing: 1px;
+}
+
+/* STATISTICS CARDS */
+
+.dashboard-stat-card {
+    height: 100%;
+    padding: 28px;
+    background: white;
+    border: 1px solid #eee3f8;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(170, 140, 200, 0.10);
+    transition: 0.3s;
+}
+
+.dashboard-stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(170, 140, 200, 0.18);
+}
+
+.stat-icon {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.dashboard-stat-card h6 {
+    color: #6d5a7e;
+    font-weight: 650;
+}
+
+.dashboard-stat-card h2 {
+    color: #795b98;
+    font-size: 34px;
+    font-weight: 800;
+}
+
+/* DASHBOARD SECTIONS */
+
+.dashboard-section {
+    background: white;
+    padding: 30px;
+    border: 1px solid #eee3f8;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(170, 140, 200, 0.08);
+}
+
+.dashboard-section h3 {
+    color: #59416f;
+    font-weight: 750;
+    margin-bottom: 8px;
+}
+
+.section-description {
+    color: #806e90;
+    margin-bottom: 22px;
+}
+
+/* TABLES */
+
+.dashboard-table {
+    vertical-align: middle;
+}
+
+.dashboard-table thead th {
+    background: #eee5fa;
+    color: #59416f;
+    border-color: #e5d8f1;
+    padding: 14px;
+}
+
+.dashboard-table tbody td {
+    color: #625276;
+    border-color: #eee5f5;
+    padding: 13px;
+}
+
+.dashboard-table tbody tr:hover {
+    background: #faf6ff;
+}
+
+/* FORM FIELDS */
+
+.dashboard-section .form-label {
+    color: #59416f;
+    font-weight: 650;
+}
+
+.dashboard-section .form-control,
+.dashboard-section .form-select {
+    background: #fdfbff;
+    color: #514064;
+}
+
+/* PUBLISH EVENT BUTTON */
+
+.dashboard-action-btn {
+    background: #c9a9e8;
+    color: #49345f;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 24px;
+    font-weight: 750;
+    transition: 0.3s;
+}
+
+.dashboard-action-btn:hover {
+    background: #b994dc;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* FOOTER */
+
+.dashboard-footer {
+    text-align: center;
+    padding: 22px;
+    background: #f0e7fa;
+    color: #59416f;
+}
+
+.dashboard-footer p {
+    margin: 0;
+}
+
+/* MOBILE VIEW */
+
+@media (max-width: 768px) {
+    .dashboard-section {
+        padding: 20px;
+    }
+
+    .dashboard-stat-card {
+        padding: 22px;
+    }
+
+    .dashboard-heading h2 {
+        font-size: 25px;
+    }
+}
+/* DARK PURPLE NAVBAR */
+
+.dashboard-page .other-navbar {
+    background: #352449;
+    box-shadow: 0 4px 15px rgba(35, 20, 50, 0.2);
+}
+
+.dashboard-page .other-navbar .navbar-brand {
+    color: #ffffff;
+}
+
+.dashboard-page .other-navbar .navbar-brand span {
+    color: #d6b9f2;
+}
+
+/* NAVBAR BUTTONS */
+
+.dashboard-nav-btn {
+    background: #e5d7f5;
+    color: #352449;
+}
+
+.dashboard-nav-btn:hover {
+    background: #c9a9e8;
+    color: #241431;
+}
+
+.logout-btn {
+    background: #f1d5e2;
+    color: #54243d;
+}
+
+/* DARKER DASHBOARD TEXT */
+
+.dashboard-page {
+    color: #242033;
+}
+
+.dashboard-heading h2,
+.dashboard-section h3 {
+    color: #30203f;
+}
+
+.dashboard-heading p,
+.section-description {
+    color: #373044;
+}
+
+.dashboard-stat-card h6 {
+    color: #373044;
+}
+
+.dashboard-stat-card h2 {
+    color: #493064;
+}
+
+/* DARKER TABLE TEXT */
+
+.dashboard-table thead th {
+    background: #e4d5f3;
+    color: #30203f;
+    font-weight: 750;
+}
+
+.dashboard-table tbody td {
+    color: #292438;
+}
+
+/* DARKER FORM TEXT */
+
+.dashboard-section .form-label {
+    color: #30203f;
+    font-weight: 700;
+}
+
+.dashboard-section .form-control,
+.dashboard-section .form-select {
+    color: #242033;
+}
+
+/* DARKER FOOTER TEXT */
+
+.dashboard-footer {
+    background: #e9def4;
+    color: #30203f;
+    font-weight: 600;
+}
+/* SELECT CLUB PAGE */
+
+.select-club-page {
+    background: #faf7ff;
+}
+
+/* DARK NAVBAR */
+
+.select-club-page .other-navbar {
+    background: #352449;
+    box-shadow: 0 4px 15px rgba(35, 20, 50, 0.2);
+}
+
+.select-club-page .other-navbar .navbar-brand {
+    color: white;
+}
+
+.select-club-page .other-navbar .navbar-brand span {
+    color: #d6b9f2;
+}
+
+/* PAGE SECTION */
+
+.select-club-section {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    padding: 65px 15px;
+    background:
+        radial-gradient(circle at 15% 20%, #f0e4fc, transparent 40%),
+        radial-gradient(circle at 85% 80%, #f9e8f7, transparent 40%),
+        #faf7ff;
+}
+
+.select-heading {
+    color: #30203f;
+    font-weight: 800;
+    margin-top: 22px;
+}
+
+.select-subtitle {
+    color: #373044;
+    font-size: 17px;
+}
+
+/* CLUB CARD */
+
+.select-club-card {
+    max-width: 520px;
+    padding: 45px 35px;
+    background: white;
+    border: 1px solid #eee3f8;
+    border-radius: 25px;
+    box-shadow: 0 12px 35px rgba(160, 130, 190, 0.15);
+    transition: 0.3s;
+}
+
+.select-club-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 18px 40px rgba(160, 130, 190, 0.2);
+}
+
+.select-club-icon {
+    width: 85px;
+    height: 85px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 22px;
+    background: #f2e9fc;
+    border-radius: 25px;
+    font-size: 40px;
+}
+
+.select-club-card h2 {
+    color: #30203f;
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.club-id-label {
+    display: inline-block;
+    padding: 8px 18px;
+    background: #eee5fa;
+    color: #493064;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.club-description {
+    color: #373044;
+    line-height: 1.8;
+    margin: 25px 0;
+}
+
+/* AUTHORIZATION MESSAGE */
+
+.authorization-message {
+    background: #f0eafa;
+    color: #493064;
+    padding: 13px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    font-weight: 650;
+}
+
+.authorization-message span {
+    color: #68458c;
+    margin-right: 8px;
+}
+
+/* DASHBOARD BUTTON */
+
+.select-dashboard-btn {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    background: #c9a9e8;
+    color: #30203f;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 750;
+    transition: 0.3s;
+}
+
+.select-dashboard-btn:hover {
+    background: #b994dc;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* MOBILE VIEW */
+
+@media (max-width: 500px) {
+    .select-club-card {
+        padding: 30px 22px;
+    }
+
+    .select-heading {
+        font-size: 27px;
+    }
+}

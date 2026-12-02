@@ -1,0 +1,370 @@
+
+/* GENERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #faf9ff;
+    color: #292943;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+.custom-navbar {
+    background: #29234b;
+    padding: 16px 0;
+}
+
+.navbar-brand {
+    font-size: 25px;
+    letter-spacing: 1px;
+}
+
+.navbar-brand span {
+    color: #ffbd8c;
+}
+
+.nav-link {
+    margin-left: 20px;
+}
+
+
+/* HERO SECTION */
+
+.hero-section {
+    padding: 100px 20px;
+    background: linear-gradient(135deg, #e8e2ff, #ffe6df);
+}
+
+.hero-tag, .section-tag {
+    color: #8260c9;
+    font-weight: 700;
+    letter-spacing: 2px;
+    font-size: 13px;
+}
+
+.hero-section h1 {
+    font-size: clamp(38px, 6vw, 65px);
+    font-weight: 800;
+    margin: 20px 0;
+}
+
+.hero-section h1 span {
+    color: #8060c8;
+}
+
+.hero-description {
+    font-size: 17px;
+    color: #66617a;
+    margin-bottom: 30px;
+}
+
+.explore-btn, .scan-btn {
+    background: #7556bd;
+    color: white;
+    border-radius: 25px;
+    padding: 12px 28px;
+    border: none;
+}
+
+.explore-btn:hover, .scan-btn:hover {
+    background: #59409b;
+    color: white;
+}
+
+
+/* COMMON SECTION */
+
+.scanner-section, .clubs-section {
+    padding: 75px 0;
+}
+
+.section-heading {
+    margin-bottom: 40px;
+}
+
+.section-heading h2 {
+    font-size: 35px;
+    font-weight: 750;
+    margin: 12px 0;
+}
+
+.section-heading p:last-child {
+    color: #77738a;
+}
+
+
+/* SCANNER */
+
+.scanner-box {
+    max-width: 600px;
+    background: white;
+    padding: 40px 25px;
+    border-radius: 22px;
+    box-shadow: 0 8px 30px rgba(50, 35, 90, 0.08);
+    border: 2px dashed #c5b5ed;
+}
+
+.scanner-icon {
+    font-size: 65px;
+    color: #8260c9;
+    margin-bottom: 15px;
+}
+
+.scanner-box h4 {
+    font-weight: 700;
+}
+
+.scanner-box p {
+    color: #77738a;
+}
+
+.scanner-message {
+    background: #f0ecff;
+    padding: 15px;
+    border-radius: 12px;
+    margin: 25px 0;
+    color: #604b9b;
+}
+
+.demo-note {
+    font-size: 12px;
+    margin-top: 15px;
+}
+
+
+/* STUDENT PROFILE */
+
+.student-section {
+    padding-bottom: 50px;
+}
+
+.student-card {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 8px 30px rgba(50, 35, 90, 0.08);
+}
+
+.profile-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.verified-badge {
+    background: #e1f6e9;
+    color: #26834a;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.profile-item {
+    margin-bottom: 20px;
+}
+
+.profile-item small {
+    color: #827c94;
+    font-weight: 600;
+}
+
+.profile-item h5 {
+    margin-top: 7px;
+    font-weight: 700;
+}
+
+
+/* CLUB CARDS */
+
+.clubs-section {
+    background: #f1effa;
+}
+
+.club-card {
+    background: white;
+    border-radius: 18px;
+    padding: 25px;
+    height: 100%;
+    box-shadow: 0 5px 20px rgba(50, 35, 90, 0.06);
+    transition: 0.3s;
+}
+
+.club-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px rgba(50, 35, 90, 0.12);
+}
+
+.club-icon {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.club-card h4 {
+    font-weight: 750;
+    margin-bottom: 12px;
+}
+
+.club-description {
+    color: #77738a;
+    min-height: 50px;
+}
+
+.club-info {
+    background: #f7f5fc;
+    border-radius: 12px;
+    padding: 15px;
+    margin: 18px 0;
+}
+
+.club-info p {
+    margin: 5px 0;
+    font-size: 14px;
+}
+
+.vacancy {
+    color: #23864e;
+    font-weight: 700;
+}
+
+.full {
+    color: #d14d58;
+    font-weight: 700;
+}
+
+.join-btn {
+    background: #7556bd;
+    color: white;
+    border: none;
+    width: 100%;
+    padding: 11px;
+    border-radius: 12px;
+    font-weight: 600;
+}
+
+.join-btn:hover {
+    background: #59409b;
+    color: white;
+}
+
+.join-btn:disabled {
+    background: #d4d1dc;
+    color: #777;
+    cursor: not-allowed;
+}
+
+
+/* FOOTER */
+
+.footer {
+    background: #29234b;
+    color: white;
+    padding: 22px;
+}
+
+.footer p {
+    margin: 0;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    .hero-section {
+        padding: 70px 15px;
+    }
+
+    .section-heading h2 {
+        font-size: 28px;
+    }
+
+    .student-card {
+        padding: 20px;
+    }
+}
+
+/* BARCODE CAMERA */
+
+.video-container {
+    width: 100%;
+    max-width: 450px;
+    margin: 20px auto;
+    background: #211c35;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+#video {
+    width: 100%;
+    display: block;
+    min-height: 220px;
+    object-fit: cover;
+}
+
+.scanner-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.stop-btn {
+    background: #e9e5f2;
+    color: #51476a;
+    border: none;
+    border-radius: 25px;
+    padding: 12px 28px;
+}
+
+.stop-btn:hover:not(:disabled) {
+    background: #d8d0e8;
+}
+
+.stop-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.barcode-result {
+    margin-top: 25px;
+    padding: 20px;
+    background: #e9f8ef;
+    border-radius: 15px;
+    color: #226c40;
+}
+
+.barcode-result p {
+    margin-bottom: 5px;
+}
+
+.barcode-result h4 {
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+/* LINEAR BARCODE CAMERA */
+
+.video-container {
+    width: 100%;
+    max-width: 550px;
+    min-height: 250px;
+    margin: 20px auto;
+    background: #171525;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+#video {
+    width: 100%;
+    min-height: 250px;
+    display: block;
+    object-fit: contain;
+}

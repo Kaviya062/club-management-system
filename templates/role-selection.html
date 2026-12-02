@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Welcome | Club Management System</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/otherpages.css') }}">
+</head>
+
+<body class="other-page welcome-page">
+
+    <nav class="other-navbar">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                Campus<span>Clubs</span>
+            </a>
+        </div>
+    </nav>
+
+    <section class="welcome-hero">
+
+        <div class="container text-center">
+
+            <div class="welcome-content">
+
+                <span class="welcome-tag">
+                    ✦ YOUR CAMPUS, YOUR COMMUNITY ✦
+                </span>
+
+                <h1>
+                    Welcome to
+                    <span>Club Management System</span>
+                </h1>
+
+                <p class="welcome-description">
+                    Discover your interests, connect with people
+                    and make your college journey memorable.
+                </p>
+
+                <h3 class="choose-heading">
+                    How would you like to continue?
+                </h3>
+
+                <div class="row justify-content-center g-4 mt-3">
+
+                    <!-- STUDENT CARD -->
+
+                    <div class="col-md-5">
+
+                        <div class="welcome-card student-choice">
+
+                            <div class="choice-icon">🎓</div>
+
+                            <h2>Student</h2>
+
+                            <p>
+                                Explore college clubs, discover
+                                your interests, join communities
+                                and register for exciting events.
+                            </p>
+
+                            <a href="{{ url_for('student_dashboard') }}"
+                               class="welcome-btn">
+                                Explore as Student →
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                    <!-- CLUB HEAD CARD -->
+
+                    <div class="col-md-5">
+
+                        <div class="welcome-card head-choice">
+
+                            <div class="choice-icon">🌷</div>
+
+                            <h2>Club Head</h2>
+
+                            <p>
+                                Manage your club, review student
+                                requests, organize events and
+                                connect with your members.
+                            </p>
+
+                            <a href="{{ url_for('club_head_login') }}"
+                               class="welcome-btn">
+                                Continue as Club Head →
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer class="welcome-footer">
+        <p>Made for campus connections 💜 | Club Management System</p>
+    </footer>
+
+</body>
+</html>
