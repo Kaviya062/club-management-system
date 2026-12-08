@@ -140,52 +140,23 @@ def get_requests():
     connection = get_db_connection()
 
     requests = connection.execute("""
-        SELECT *
-        FROM join_requests
-        WHERE club_id = ?
-    """, (session["assigned_club_id"],)).fetchall()
-
-    connection.close()
-
-    return [
-        {
-            "request_id": r["request_id"],
-            "roll_no": r["roll_no"],
-            "club_id": r["club_id"],
-            "status": r["status"]
-        }
-        for r in requests
-    ]
-@app.route("/api/student-requests/<roll_no>")
-def get_student_requests(roll_no):
-
-    connection = get_db_connection()
-
-    requests = connection.execute("""
         SELECT
             join_requests.request_id,
             join_requests.roll_no,
             join_requests.status,
+            students.name AS student_name,
             clubs.club_name
         FROM join_requests
-        JOIN clubs
+        LEFT JOIN students
+        ON join_requests.roll_no = students.roll_no
+        LEFT JOIN clubs
         ON join_requests.club_id = clubs.club_id
-        WHERE join_requests.roll_no = ?
-    """, (roll_no,)).fetchall()
+        WHERE join_requests.club_id = ?
+    """, (session["assigned_club_id"],)).fetchall()
 
     connection.close()
 
-    return [
-        {
-            "request_id": r["request_id"],
-            "roll_no": r["roll_no"],
-            "status": r["status"],
-            "club_name": r["club_name"]
-        }
-        for r in requests
-    ]
-
-
+    return jsonify([dict(r) for r in requests])
 
 @app.route("/api/events", methods=["POST"])
 def add_event():
@@ -417,26 +388,6 @@ def update_request(request_id):
         connection.close()
 
 
-def update_request(request_id):
-
-    data = request.get_json()
-    status = data.get("status")
-
-    if status not in ["Accepted", "Declined"]:
-        return jsonify({"message": "Invalid request status"}), 400
-
-    connection = get_db_connection()
-
-    result = connection.execute("""
-        UPDATE join_requests
-        SET status = ?
-        WHERE request_id = ?
-    """, (status, request_id))
-
-    connection.commit()
-    connection.close()
-
-    return jsonify({"message": "Request status updated successfully!"})
 
 # Club Head Login
 

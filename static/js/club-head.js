@@ -31,7 +31,7 @@ async function displayRequests() {
         if (requests.length === 0) {
             container.innerHTML = `
                 <tr>
-                    <td colspan="4">No joining requests yet.</td>
+                    <td colspan="5">No joining requests yet.</td>
                 </tr>
             `;
             return;
@@ -66,13 +66,13 @@ async function displayRequests() {
                 actionButtons = `
                     <span class="badge bg-danger">Declined</span>
                 `;
-
             }
 
             container.innerHTML += `
                 <tr>
+                    <td>${request.student_name || "Name unavailable"}</td>
                     <td>${request.roll_no}</td>
-                    <td>${request.club_id}</td>
+                    <td>${request.club_name || "Club unavailable"}</td>
                     <td>${request.status}</td>
                     <td>${actionButtons}</td>
                 </tr>
@@ -86,7 +86,6 @@ async function displayRequests() {
 
     }
 }
-
 
 
 async function displayEvents() {
