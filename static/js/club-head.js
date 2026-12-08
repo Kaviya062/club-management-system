@@ -14,6 +14,7 @@ let joiningRequests =
 // DISPLAY JOINING REQUESTS
 
 
+
 async function displayRequests() {
 
     const container = document.getElementById("requestContainer");
@@ -30,7 +31,7 @@ async function displayRequests() {
         if (requests.length === 0) {
             container.innerHTML = `
                 <tr>
-                    <td colspan="5">No joining requests yet.</td>
+                    <td colspan="4">No joining requests yet.</td>
                 </tr>
             `;
             return;
@@ -38,22 +39,42 @@ async function displayRequests() {
 
         requests.forEach(request => {
 
+            let actionButtons = "";
+
+            if (request.status === "Pending") {
+
+                actionButtons = `
+                    <button class="btn btn-success btn-sm"
+                        onclick="updateRequest(${request.request_id}, 'Accepted')">
+                        Accept
+                    </button>
+
+                    <button class="btn btn-danger btn-sm"
+                        onclick="updateRequest(${request.request_id}, 'Declined')">
+                        Decline
+                    </button>
+                `;
+
+            } else if (request.status === "Accepted") {
+
+                actionButtons = `
+                    <span class="badge bg-success">Accepted ✓</span>
+                `;
+
+            } else if (request.status === "Declined") {
+
+                actionButtons = `
+                    <span class="badge bg-danger">Declined</span>
+                `;
+
+            }
+
             container.innerHTML += `
                 <tr>
                     <td>${request.roll_no}</td>
                     <td>${request.club_id}</td>
                     <td>${request.status}</td>
-                    <td>
-                        <button class="btn btn-success btn-sm"
-                            onclick="updateRequest(${request.request_id}, 'Accepted')">
-                            Accept
-                        </button>
-
-                        <button class="btn btn-danger btn-sm"
-                            onclick="updateRequest(${request.request_id}, 'Declined')">
-                            Decline
-                        </button>
-                    </td>
+                    <td>${actionButtons}</td>
                 </tr>
             `;
 
@@ -120,9 +141,11 @@ async function displayEvents() {
 
 
 
+
 async function updateRequest(requestId, status) {
 
     try {
+
         const response = await fetch(`/api/update-request/${requestId}`, {
             method: "POST",
             headers: {
@@ -138,15 +161,16 @@ async function updateRequest(requestId, status) {
         alert(result.message);
 
         if (response.ok) {
-            displayRequests();
+            await displayRequests();
         }
 
     } catch (error) {
+
         console.error("Error updating request:", error);
         alert("Unable to update request.");
+
     }
 }
-
 
 // DISPLAY REQUESTS WHEN PAGE LOADS
 
