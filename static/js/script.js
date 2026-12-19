@@ -51,66 +51,6 @@ async function displayStudentProfile(rollNumber) {
     }
 }
 
-// =====================================
-// 2. SAMPLE CLUB INFORMATION
-// =====================================
-
-const clubs = [
-    {
-        id: 1,
-        name: "Coding Club",
-        icon: "💻",
-        description: "Learn programming, solve problems and build exciting software projects.",
-        members: 45,
-        capacity: 50
-    },
-
-    {
-        id: 2,
-        name: "Robotics Club",
-        icon: "🤖",
-        description: "Explore robotics, automation and innovative hardware projects.",
-        members: 30,
-        capacity: 30
-    },
-
-    {
-        id: 3,
-        name: "Photography Club",
-        icon: "📸",
-        description: "Discover photography, editing and creative visual storytelling.",
-        members: 25,
-        capacity: 40
-    },
-
-    {
-        id: 4,
-        name: "Music Club",
-        icon: "🎵",
-        description: "Bring your musical talents together through performances and events.",
-        members: 38,
-        capacity: 50
-    },
-
-    {
-        id: 5,
-        name: "Dance Club",
-        icon: "💃",
-        description: "Express yourself through dance, choreography and performances.",
-        members: 35,
-        capacity: 35
-    },
-
-    {
-        id: 6,
-        name: "Literary Club",
-        icon: "📚",
-        description: "Explore writing, reading, debates and creative expression.",
-        members: 20,
-        capacity: 35
-    }
-];
-
 
 // =====================================
 // 3. DISPLAY CLUBS

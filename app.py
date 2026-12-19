@@ -1,7 +1,8 @@
 from flask import Flask, render_template, request, jsonify, session, redirect, url_for
 from werkzeug.security import check_password_hash
-import sqlite3
 import os
+import psycopg
+from psycopg.rows import dict_row
 
 app = Flask(__name__)
 
@@ -27,7 +28,7 @@ def save_student():
 
     connection.execute("""
         INSERT INTO students (roll_no, name, degree, branch, section)
-        VALUES (?, ?, ?, ?, ?)
+        VALUES (%s, %s, %s, %s, %s)
         ON CONFLICT(roll_no) DO UPDATE SET
             name = excluded.name,
             degree = excluded.degree,
@@ -47,7 +48,7 @@ def get_student(roll_no):
     student = connection.execute("""
         SELECT roll_no, name, degree, branch, section
         FROM students
-        WHERE roll_no = ?
+        WHERE roll_no = %s
     """, (roll_no,)).fetchone()
 
     connection.close()
@@ -69,7 +70,7 @@ def get_student_requests(roll_no):
         FROM join_requests
         JOIN clubs
         ON join_requests.club_id = clubs.club_id
-        WHERE join_requests.roll_no = ?
+        WHERE join_requests.roll_no = %s
     """, (roll_no,)).fetchall()
 
     connection.close()
@@ -78,8 +79,10 @@ def get_student_requests(roll_no):
 
 # Database connection function
 def get_db_connection():
-    connection = sqlite3.connect("database/clubora.db")
-    connection.row_factory = sqlite3.Row
+    connection = psycopg.connect(
+        os.environ["DATABASE_URL"],
+        row_factory=dict_row
+    )
     return connection
 
 # Student Dashboard
@@ -93,15 +96,15 @@ def student_dashboard():
 def test_db():
     connection = get_db_connection()
 
-    cursor = connection.cursor()
-
-    cursor.execute("SELECT name FROM sqlite_master WHERE type='table'")
-
-    tables = cursor.fetchall()
+    tables = connection.execute("""
+        SELECT table_name
+        FROM information_schema.tables
+        WHERE table_schema = 'public'
+    """).fetchall()
 
     connection.close()
 
-    return str([table["name"] for table in tables])
+    return str([table["table_name"] for table in tables])
 @app.route("/api/clubs")
 def get_clubs():
     connection = get_db_connection()
@@ -138,14 +141,14 @@ def join_club():
     try:
         connection.execute("""
             INSERT INTO join_requests (roll_no, club_id)
-            VALUES (?, ?)
+            VALUES (%s, %s)
         """, (roll_no, club_id))
 
         connection.commit()
 
         return jsonify({"message": "Join request submitted successfully!"})
 
-    except sqlite3.IntegrityError:
+    except psycopg.errors.UniqueViolation:
         return jsonify({"message": "You have already requested this club."}), 409
 
     finally:
@@ -170,7 +173,7 @@ def get_requests():
         ON join_requests.roll_no = students.roll_no
         LEFT JOIN clubs
         ON join_requests.club_id = clubs.club_id
-        WHERE join_requests.club_id = ?
+        WHERE join_requests.club_id = %s
     """, (session["assigned_club_id"],)).fetchall()
 
     connection.close()
@@ -204,7 +207,7 @@ def add_event():
         connection.execute("""
             INSERT INTO events
             (event_name, event_date, description, club_id)
-            VALUES (?, ?, ?, ?)
+            VALUES (%s, %s, %s, %s)
         """, (event_name, event_date, description, club_id))
 
         connection.commit()
@@ -235,7 +238,7 @@ def get_events():
             FROM events
             LEFT JOIN clubs
             ON events.club_id = clubs.club_id
-            WHERE events.club_id = ?
+            WHERE events.club_id = %s
         """, (session["assigned_club_id"],)).fetchall()
 
     else:
@@ -274,14 +277,14 @@ def register_event():
 
         connection.execute("""
             INSERT INTO event_registrations (roll_no, event_id)
-            VALUES (?, ?)
+            VALUES (%s, %s)
         """, (roll_no, event_id))
 
         connection.commit()
 
         return jsonify({"message": "Event registration successful!"})
 
-    except sqlite3.IntegrityError:
+    except psycopg.errors.UniqueViolation:
 
         return jsonify({"message": "You have already registered for this event!"}), 409
 
@@ -298,7 +301,7 @@ def get_student_event_registrations(roll_no):
         FROM event_registrations
         JOIN events
         ON event_registrations.event_id = events.event_id
-        WHERE event_registrations.roll_no = ?
+        WHERE event_registrations.roll_no = %s
     """, (roll_no,)).fetchall()
 
     connection.close()
@@ -326,7 +329,7 @@ def get_event_registrations():
         ON event_registrations.roll_no = students.roll_no
         JOIN events
         ON event_registrations.event_id = events.event_id
-        WHERE events.club_id = ?
+        WHERE events.club_id = %s
     """, (session["assigned_club_id"],)).fetchall()
 
     connection.close()
@@ -357,7 +360,7 @@ def update_request(request_id):
         # Find request belonging to this Club Head's club
         joining_request = connection.execute("""
             SELECT * FROM join_requests
-            WHERE request_id = ? AND club_id = ?
+            WHERE request_id = %s AND club_id = %s
         """, (
             request_id,
             session["assigned_club_id"]
@@ -374,7 +377,7 @@ def update_request(request_id):
 
             club = connection.execute("""
                 SELECT * FROM clubs
-                WHERE club_id = ?
+                WHERE club_id = %s
             """, (session["assigned_club_id"],)).fetchone()
 
             if club["current_members"] >= club["total_capacity"]:
@@ -383,14 +386,14 @@ def update_request(request_id):
             connection.execute("""
                 UPDATE clubs
                 SET current_members = current_members + 1
-                WHERE club_id = ?
+                WHERE club_id = %s
             """, (session["assigned_club_id"],))
 
         # Update request status
         connection.execute("""
             UPDATE join_requests
-            SET status = ?
-            WHERE request_id = ? AND club_id = ?
+            SET status = %s
+            WHERE request_id = %s AND club_id = %s
         """, (
             status,
             request_id,
@@ -423,7 +426,7 @@ def club_head_login():
         club_head = connection.execute("""
             SELECT *
             FROM club_heads
-            WHERE email = ?
+            WHERE email = %s
         """, (email,)).fetchone()
 
         connection.close()
@@ -458,7 +461,7 @@ def select_club():
     club = connection.execute("""
         SELECT *
         FROM clubs
-        WHERE club_id = ?
+        WHERE club_id = %s
     """, (session["assigned_club_id"],)).fetchone()
 
     connection.close()
@@ -479,7 +482,7 @@ def club_head():
     club = connection.execute("""
         SELECT *
         FROM clubs
-        WHERE club_id = ?
+        WHERE club_id = %s
     """, (session["assigned_club_id"],)).fetchone()
 
     connection.close()
@@ -506,7 +509,7 @@ def club_statistics():
     club = connection.execute("""
         SELECT club_id, club_name, current_members
         FROM clubs
-        WHERE club_id = ?
+        WHERE club_id = %s
     """, (session["assigned_club_id"],)).fetchone()
 
     connection.close()
