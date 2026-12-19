@@ -28,6 +28,17 @@ async function displayRequests() {
 
         container.innerHTML = "";
 
+        // Update Pending Requests count
+        const pendingRequests = document.getElementById("pendingRequests");
+
+        if (pendingRequests) {
+            const pendingCount = requests.filter(
+                request => request.status === "Pending"
+            ).length;
+
+            pendingRequests.textContent = pendingCount;
+        }
+
         if (requests.length === 0) {
             container.innerHTML = `
                 <tr>
@@ -291,3 +302,28 @@ async function displayEventRegistrations() {
 window.addEventListener("load", function() {
     displayEventRegistrations();
 });
+async function displayClubStatistics() {
+
+    try {
+
+        const response = await fetch("/api/club-statistics");
+
+        if (!response.ok) {
+            throw new Error("Unable to fetch club statistics");
+        }
+
+        const statistics = await response.json();
+
+        const totalMembers = document.getElementById("totalMembers");
+
+        if (totalMembers) {
+            totalMembers.textContent = statistics.total_members;
+        }
+
+    } catch (error) {
+
+        console.error("Error loading club statistics:", error);
+
+    }
+}
+displayClubStatistics();

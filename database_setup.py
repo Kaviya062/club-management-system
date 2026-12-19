@@ -131,9 +131,14 @@ for name, email, password, club_name in club_heads:
 students = [
     ("727626BCS064", "Kavyaasree S", "B.E", "CSE", "B"),
     ("727626BCS062", "Kaviya S", "B.E", "CSE", "B"),
-    ("727626BCs067", "Kousika K", "B.E", "CSE", "B"),
+    ("727626BCS067", "Kousika K", "B.E", "CSE", "B"),
     ("727626BCS060", "Kathicksha", "B.E", "CSE", "A"),
-    ("727626BCS100", "Nithish R V", "B.E", "CSE", "B")
+    ("727626BCS100", "Nithish R V", "B.E", "CSE", "B"),
+    ("727626BCS075", "Madhav M R", "B.E", "CSE", "B"),
+    ("727626BCS107", "Divakar R B", "B.E", "CSE", "B"),
+    ("727626BCS087", "Monika R", "B.E", "CSE", "B"),
+    ("727626BCS120", "Sadhana R", "B.E", "CSE", "B"),
+    ("727626BCS091", "Nandhini S", "B.E", "CSE", "B")
 ]
 
 cursor.executemany("""

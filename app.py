@@ -475,6 +475,34 @@ def logout():
     session.clear()
     return redirect(url_for("home"))
 
+@app.route("/api/club-statistics")
+
+def club_statistics():
+
+    if "club_head_id" not in session:
+        return jsonify({"message": "Unauthorized access"}), 401
+
+    connection = get_db_connection()
+
+    club = connection.execute("""
+        SELECT club_id, club_name, current_members
+        FROM clubs
+        WHERE club_id = ?
+    """, (session["assigned_club_id"],)).fetchone()
+
+    connection.close()
+
+    if club is None:
+        return jsonify({"message": "Club not found"}), 404
+
+    return jsonify({
+        "logged_in_club_id": session["assigned_club_id"],
+        "club_name": club["club_name"],
+        "total_members": club["current_members"]
+    })
+
+
+
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 5000))
