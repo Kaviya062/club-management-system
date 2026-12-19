@@ -585,18 +585,19 @@
 }
 /* DARK PURPLE NAVBAR */
 
-.dashboard-page .other-navbar {
-    background: #352449;
-    box-shadow: 0 4px 15px rgba(35, 20, 50, 0.2);
+.other-navbar {
+    background: #1b1142 !important;
+    padding: 18px 0;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.15);
 }
 
-.dashboard-page .other-navbar .navbar-brand {
-    color: #ffffff;
+.other-navbar .navbar-brand {
+    color: #FFFFFF !important;
+    font-weight: bold;
 }
 
-.dashboard-page .other-navbar .navbar-brand span {
-    color: #d6b9f2;
-}
+.other-navbar .nav-link {
+    color: #FFFFFF !important;
 
 /* NAVBAR BUTTONS */
 
