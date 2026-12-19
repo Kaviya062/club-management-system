@@ -57,6 +57,25 @@ def get_student(roll_no):
 
     return jsonify(dict(student))
 
+@app.route("/api/student-requests/<roll_no>", methods=["GET"])
+def get_student_requests(roll_no):
+
+    connection = get_db_connection()
+
+    student_requests = connection.execute("""
+        SELECT
+            clubs.club_name,
+            join_requests.status
+        FROM join_requests
+        JOIN clubs
+        ON join_requests.club_id = clubs.club_id
+        WHERE join_requests.roll_no = ?
+    """, (roll_no,)).fetchall()
+
+    connection.close()
+
+    return jsonify([dict(request) for request in student_requests])
+
 # Database connection function
 def get_db_connection():
     connection = sqlite3.connect("database/clubora.db")
