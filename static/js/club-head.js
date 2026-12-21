@@ -1,14 +1,4 @@
 
-// CLUB HEAD LOGIN
-
-
-
-// SAMPLE STUDENT JOINING REQUESTS
-
-
-
-let joiningRequests =
-    JSON.parse(localStorage.getItem("joiningRequests")) || [];
 
 
 // DISPLAY JOINING REQUESTS
@@ -24,7 +14,12 @@ async function displayRequests() {
     try {
 
         const response = await fetch("/api/requests");
-        const requests = await response.json();
+
+        if (!response.ok) {
+            throw new Error("Unable to load requests");
+        }
+
+const requests = await response.json();
 
         container.innerHTML = "";
 
@@ -108,7 +103,12 @@ async function displayEvents() {
     try {
 
         const response = await fetch("/api/events");
-        const events = await response.json();
+
+        if (!response.ok) {
+            throw new Error("Unable to load events");
+        }
+
+const events = await response.json();
 
         container.innerHTML = "";
 
@@ -168,12 +168,15 @@ async function updateRequest(requestId, status) {
 
         const result = await response.json();
 
-        alert(result.message);
-
-        if (response.ok) {
-            await displayRequests();
+        if (!response.ok) {
+            alert(result.message || "Unable to update request.");
+            return;
         }
 
+        alert(result.message);
+        await displayRequests();
+
+       
     } catch (error) {
 
         console.error("Error updating request:", error);
@@ -222,12 +225,14 @@ if (eventForm) {
 
             const result = await response.json();
 
-            alert(result.message);
-
-            if (response.ok) {
-                eventForm.reset();
-                displayEvents();
+            if (!response.ok) {
+                alert(result.message || "Unable to publish event.");
+                return;
             }
+
+            alert(result.message);
+            eventForm.reset();
+            displayEvents();
 
         } catch (error) {
             console.error("Error adding event:", error);
@@ -260,7 +265,12 @@ async function displayEventRegistrations() {
     try {
 
         const response = await fetch("/api/event-registrations");
-        const registrations = await response.json();
+
+        if (!response.ok) {
+            throw new Error("Unable to load event registrations");
+        }
+
+const registrations = await response.json();
 
         container.innerHTML = "";
 
@@ -307,7 +317,6 @@ async function displayClubStatistics() {
     try {
 
         const response = await fetch("/api/club-statistics");
-
         if (!response.ok) {
             throw new Error("Unable to fetch club statistics");
         }

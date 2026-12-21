@@ -1,4 +1,3 @@
-
 // =====================================
 // 1. SAMPLE STUDENT INFORMATION
 // =====================================
@@ -171,9 +170,6 @@ async function startScanner() {
         barcodeResult.hidden = true;
 
         // Create barcode reader
-        if (!ZXingBrowser.BrowserMultiFormatOneDReader) {
-    throw new Error("1D barcode reader is unavailable. Check the ZXing library.");
-}
 
 codeReader = new ZXingBrowser.BrowserMultiFormatReader();
         // Start camera and continuously scan
